@@ -1,5 +1,17 @@
 # @hyperse/hero-tel-input
 
+## 1.0.4
+
+### Patch Changes
+
+- [`02c0a77`](https://github.com/hyperse-io/hero-tel-input/commit/02c0a77212770938685e1960592d31fc4cfe0de9) Thanks [@tianyingchun](https://github.com/tianyingchun)! - Upgrade `@heroui/react` to `3.2.9`, align React/Tailwind peer dependencies, and
+  export `HeroTelInputClassNames` for consumers and API docs.
+
+  Migrate the country selector to HeroUI's native `Autocomplete` composition,
+  remove the deprecated `dialog` / `dialogContent` / `modal` / `overlay` class
+  names, and improve the mobile picker with larger touch targets, viewport-aware
+  sizing, and mobile search keyboard hints.
+
 ## 1.0.3
 
 ### Patch Changes
