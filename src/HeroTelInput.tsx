@@ -22,6 +22,7 @@ import { defaultUnknownFlagElement } from './helpers/helper-flag';
 import { refToRefs } from './helpers/helper-ref';
 import { removeOccurrence } from './helpers/helper-string';
 import { useEvents } from './hooks/useEvents';
+import { useMismatchProps } from './hooks/useMismatchProps';
 import usePhoneDigits from './hooks/usePhoneDigits';
 import type { HeroTelInputProps as BaseHeroTelInputProps } from './types/type-input';
 
@@ -64,8 +65,11 @@ export const HeroTelInput = (props: HeroTelInputProps) => {
     description,
     placeholder,
     id,
+    fullWidth,
     ...rest
   } = props;
+
+  useMismatchProps(props);
 
   const { input, textField, inputGroup, ...restClassNames } = classNames;
   const generatedId = useId();
@@ -125,11 +129,12 @@ export const HeroTelInput = (props: HeroTelInputProps) => {
   return (
     <TextField
       className={textField}
+      fullWidth={fullWidth}
       {...(!label ? { 'aria-label': 'Phone number' } : {})}
       {...rest}
     >
       {label && <Label>{label}</Label>}
-      <InputGroup className={inputGroup}>
+      <InputGroup className={inputGroup} fullWidth={fullWidth}>
         <InputGroup.Prefix>
           <FlagAutocomplete
             isoCode={isoCode}

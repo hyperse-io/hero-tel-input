@@ -1,17 +1,9 @@
-import nextra from 'nextra';
+import { createMDX } from 'fumadocs-mdx/next';
+import path from 'node:path';
 import { z } from 'zod/v4';
 import { createNextConfig, createNextConfigEnv } from '@hyperse/next-config';
 
-const withNextra = nextra({
-  latex: true,
-  defaultShowCopyCode: true,
-  search: {
-    codeblocks: false,
-  },
-  mdxOptions: {
-    remarkPlugins: [],
-  },
-});
+const withMDX = createMDX();
 
 // We use a custom env to validate the build env
 const buildEnv = createNextConfigEnv(
@@ -30,11 +22,18 @@ export default createNextConfig(
       unoptimized:
         buildEnv.NEXT_BUILD_ENV_OUTPUT === 'export' ? true : undefined,
     },
+    /*
+      Turbopack resolves packages (e.g. `next`) relative to its workspace root,
+      which it auto-detects by walking up to the nearest lockfile. Pinning the
+      root to the monorepo directory keeps resolution stable across local and CI
+      environments.
+    */
     turbopack: {
+      root: path.join(import.meta.dirname, '..'),
       resolveAlias: {
-        'next-mdx-import-source-file': './mdx-components.tsx',
+        '@hyperse/hero-tel-input': '../dist/index.js',
       },
     },
   },
-  [withNextra]
+  [withMDX]
 );

@@ -42,6 +42,7 @@ pnpm add @hyperse/hero-tel-input
 ## 🚀 Quick Start
 
 ```tsx
+import { useState } from 'react';
 import { HeroTelInput } from '@hyperse/hero-tel-input';
 
 function MyForm() {
@@ -184,9 +185,11 @@ interface HeroTelInputInfo {
 <HeroTelInput
   defaultCountry="FR"
   classNames={{
-    base: 'custom-dropdown-base',
-    trigger: 'custom-trigger',
-    content: 'custom-content',
+    textField: 'custom-text-field',
+    inputGroup: 'custom-input-group',
+    input: 'custom-input',
+    popover: 'custom-popover',
+    menuItem: 'custom-menu-item',
   }}
 />
 ```

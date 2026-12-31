@@ -1,9 +1,9 @@
 'use client';
 
 import type { FC } from 'react';
-import { Link } from 'nextra-theme-docs';
+import Link from 'next/link';
 import { Feature, Features } from '@/components/Features';
-import { HeroTelInput } from '@hyperse/hero-tel-input/index.js';
+import { HeroTelInput } from '@hyperse/hero-tel-input';
 import { Icon } from '@iconify/react';
 import styles from './page.module.css';
 import './page.css';
@@ -58,7 +58,7 @@ export const HomeView: FC = () => {
       <div className="grid grid-cols-1 gap-12 px-4 py-24 md:grid-cols-5 md:py-32">
         <div className="flex flex-col items-center justify-evenly gap-4 md:col-span-3 md:items-start md:pr-12">
           <div className="text-center text-4xl font-bold md:text-left md:text-5xl lg:text-6xl">
-            <h1 className="mb-2 bg-gradient-to-r from-black to-gray-500 bg-clip-text py-1 text-transparent dark:from-blue-300 dark:to-blue-500">
+            <h1 className="mb-2 bg-linear-to-r from-black to-gray-500 bg-clip-text py-1 text-transparent dark:from-blue-300 dark:to-blue-500">
               HeroTelInput
             </h1>
             A modern, accessible, and feature-rich international telephone input
@@ -71,7 +71,7 @@ export const HomeView: FC = () => {
           </p>
         </div>
         <div
-          className={`${styles.right_layout} order-first hidden flex-col md:order-none md:col-span-2 md:block`}
+          className={`${styles.right_layout} order-first hidden flex-col md:order-0 md:col-span-2 md:block`}
         >
           <div className={`${styles.image_bg} hidden dark:block`} />
           <h1 className="text-center text-2xl font-bold">Hero tel input</h1>

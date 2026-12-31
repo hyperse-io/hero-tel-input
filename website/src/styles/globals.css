@@ -1,10 +1,15 @@
-@import "tailwindcss";
-@import "@heroui/styles";
-@import 'nextra-theme-docs/style.css';
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+@import 'fumadocs-twoslash/twoslash.css';
+@import '@heroui/styles';
 
 @plugin "tailwindcss-react-aria-components";
 @plugin "tailwindcss-animate";
 
 @source '../**/*.{js,ts,jsx,tsx}';
+@source '../../content/**/*.mdx';
+@source '../../node_modules/fumadocs-ui/dist/**/*.js';
 @source '../../../dist/**/*.{js,ts,jsx,tsx}';
+
 @custom-variant dark (&:where(.dark, .dark *));

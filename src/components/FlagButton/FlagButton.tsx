@@ -31,41 +31,17 @@ export const FlagButton = (props: FlagButtonProps) => {
   const ariaLabel = isoCode ? `Selected country: ${isoCode}` : 'Select country';
 
   return (
-    <>
-      {disableDropdown && (
-        <Button
-          excludeFromTabOrder
-          aria-label={ariaLabel}
-          variant="ghost"
-          size="sm"
-          className={cn(
-            'min-w-10 shrink-0 px-1 hover:bg-transparent',
-            className
-          )}
-        >
-          {flagElement}
-          {forceCallingCode && isoCode ? (
-            <span>+{getCallingCodeOfCountry(isoCode)}</span>
-          ) : null}
-        </Button>
-      )}
-      {!disableDropdown && (
-        <Button
-          aria-label={ariaLabel}
-          variant="ghost"
-          size="sm"
-          className={cn(
-            'min-w-10 shrink-0 px-1 hover:bg-transparent',
-            className
-          )}
-          {...rest}
-        >
-          {flagElement}
-          {forceCallingCode && isoCode ? (
-            <span>+{getCallingCodeOfCountry(isoCode)}</span>
-          ) : null}
-        </Button>
-      )}
-    </>
+    <Button
+      aria-label={ariaLabel}
+      variant="ghost"
+      size="sm"
+      className={cn('min-w-10 shrink-0 px-1 hover:bg-transparent', className)}
+      {...(disableDropdown ? { excludeFromTabOrder: true } : rest)}
+    >
+      {flagElement}
+      {forceCallingCode && isoCode ? (
+        <span>+{getCallingCodeOfCountry(isoCode)}</span>
+      ) : null}
+    </Button>
   );
 };

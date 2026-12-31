@@ -9,11 +9,14 @@ on:
       - dev
     # Only consider those paths to trigger the action
     paths:
-      - 'packages/**'
+      - 'src/**'
+      - 'tests/**'
+      - 'website/**'
+      - 'examples/**'
       - 'package.json'
       - '*.lock'
       - '.yarnrc.yml'
-      - 'tsconfig.base.json'
+      - 'tsconfig*.json'
       - '.prettier*'
       - '.github/**'
 
@@ -29,24 +32,29 @@ on:
       - reopened
     # Only consider those paths to trigger the action
     paths:
-      - 'packages/**'
+      - 'src/**'
+      - 'tests/**'
+      - 'website/**'
+      - 'examples/**'
       - 'package.json'
       - '*.lock'
       - '.yarnrc.yml'
-      - 'tsconfig.base.json'
+      - 'tsconfig*.json'
       - '.prettier*'
       - '.github/**'
+
 jobs:
   test:
+    if: ${{ !startsWith(github.head_ref, 'changeset-release/') }}
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [20.x]
+        node-version: [26.15.1]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v6
+      - name: Setup Node.js Environment
+        uses: ./.github/actions/node-env
         with:
           node-version: ${{ matrix.node-version }}
 
@@ -57,7 +65,10 @@ jobs:
         run: |
           yarn lint
 
-      #  build first then exec unit tests
+      - name: Typecheck
+        run: |
+          yarn typecheck
+
       - name: Unit tests
         run: |
           yarn test

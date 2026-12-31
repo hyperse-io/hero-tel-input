@@ -1,0 +1,72 @@
+---
+title: React Hook Form
+description: Learn how to integrate HeroTelInput with React Hook Form and Zod.
+---
+
+# React Hook Form
+
+Here an example if you want to plug HeroTelInput into your form using [React Hook Form](https://react-hook-form.com/).
+
+```tsx
+import React from 'react';
+import { Button } from '@heroui/react';
+import { HeroTelInput, matchIsValidTel } from '@hyperse/hero-tel-input';
+import { Controller, useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import z from 'zod';
+
+const LoginFormSchema = z.object({
+  phoneNumber: z
+    .string({
+      message: 'The phone number is required.',
+    })
+    .superRefine((phoneNumber, ctx) => {
+      if (!matchIsValidTel(phoneNumber)) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'The phone number is invalid.',
+        });
+      }
+    }),
+});
+
+const App = () => {
+  const { handleSubmit, control } = useForm({
+    resolver: zodResolver(LoginFormSchema),
+    defaultValues: {},
+  });
+
+  const onSubmit = (data) => {
+    alert(JSON.stringify(data));
+  };
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)}>
+      <Controller
+        name="phoneNumber"
+        control={control}
+        render={({
+          field: { ref: fieldRef, value, ...fieldProps },
+          fieldState,
+        }) => (
+          <HeroTelInput
+            {...fieldProps}
+            value={value ?? ''}
+            ref={fieldRef}
+            langOfCountryName="en"
+            defaultCountry="CN"
+            preferredCountries={['CN']}
+            errorMessage={fieldState.error?.message}
+            isInvalid={fieldState.invalid}
+          />
+        )}
+      />
+      <div>
+        <Button type="submit" variant="primary" className="mt-2">
+          Submit
+        </Button>
+      </div>
+    </form>
+  );
+};
+```

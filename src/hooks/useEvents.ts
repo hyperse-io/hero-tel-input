@@ -22,8 +22,10 @@ export function useEvents({
   const handleDoubleClick = (
     event: React.MouseEvent<HTMLInputElement, MouseEvent>
   ) => {
-    const inputElement = inputRef.current as HTMLInputElement;
-    inputElement.setSelectionRange(0, inputElement.value.length);
+    const inputElement = inputRef.current;
+    if (inputElement) {
+      inputElement.setSelectionRange(0, inputElement.value.length);
+    }
     onDoubleClick?.(event);
   };
 

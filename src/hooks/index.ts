@@ -1,3 +1,3 @@
 export * from './useEvents';
-export * from './useMissmatchProps';
+export * from './useMismatchProps';
 export * from './usePhoneDigits';
